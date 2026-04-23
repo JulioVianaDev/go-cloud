@@ -1,0 +1,6 @@
+/web/node_modules
+/web/dist
+/backend/main.exe
+/backend/.env
+/mobile/node_modules
+/mobile/dist
