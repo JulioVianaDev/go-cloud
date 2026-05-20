@@ -14,9 +14,9 @@ import * as Sharing from "expo-sharing";
 import * as WebBrowser from "expo-web-browser";
 
 const API_URL = Platform.select({
-  android: "http://10.0.2.2:8080",
-  ios: "http://localhost:8080",
-  default: "http://localhost:8080",
+  android: "http://10.0.2.2:9090",
+  ios: "http://localhost:9090",
+  default: "http://localhost:9090",
 });
 
 // Persistent session ID stored in a file so it survives app restarts

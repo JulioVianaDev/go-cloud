@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "http://localhost:9090";
 
 // Generate a persistent session ID per browser tab
 function getSessionId(): string {
@@ -93,7 +93,7 @@ export function GoogleDriveDownload() {
   };
 
   // ---- DOWNLOAD ----
-  const handleDownload = async (fileId: string) => {
+  const handleDownload = async (fileId: string, name: string) => {
     setStatus("Starting download...");
     setProgress(0);
 
@@ -107,10 +107,8 @@ export function GoogleDriveDownload() {
     }
 
     const contentLength = Number(response.headers.get("Content-Length") || 0);
-    const fileName =
-      response.headers
-        .get("Content-Disposition")
-        ?.match(/filename="(.+)"/)?.[1] || "download";
+    const contentType = response.headers.get("Content-Type") || "application/octet-stream";
+    const fileName = name;
 
     const reader = response.body!.getReader();
     const chunks: Uint8Array[] = [];
@@ -132,7 +130,7 @@ export function GoogleDriveDownload() {
       }
     }
 
-    const blob = new Blob(chunks);
+    const blob = new Blob(chunks, { type: contentType });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -260,7 +258,7 @@ export function GoogleDriveDownload() {
                 <div style={{ display: "flex", gap: 4 }}>
                   {!file.mimeType.startsWith("application/vnd.google-apps.") && (
                     <button
-                      onClick={() => handleDownload(file.id)}
+                      onClick={() => handleDownload(file.id, file.name)}
                       style={styles.actionBtn}
                     >
                       Download
